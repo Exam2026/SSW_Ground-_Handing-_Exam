@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>試験案内(GH) - Exam Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* GENERAL RESET */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+            background-color: #fff;
+            color: #444;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* === GLOBAL HEADER (Main Logo Area) === */
+        .global-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-left h1 {
+            color: #cc0000;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .header-left span {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .header-right ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #666;
+            align-items: center;
+        }
+
+        /* === PAGE BANNER (Dark Grey Bar) === */
+        .page-banner {
+            background-color: #555;
+            color: #fff;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .banner-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .green-bar {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 50px;
+            background-color: #00b33c;
+        }
+
+        .banner-title {
+            font-size: 24px;
+            text-align: center;
+            font-weight: normal;
+        }
+
+        .breadcrumbs {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #bbb;
+        }
+
+        .breadcrumbs span {
+            margin: 0 5px;
+        }
+
+        /* === MAIN CONTAINER === */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            display: flex;
+            gap: 50px;
+            padding: 0 20px;
+        }
+
+        /* LEFT CONTENT */
+        .main-content {
+            flex: 3;
+        }
+
+        /* TEXT STYLES */
+        h2 {
+            font-size: 16px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: none;
+            color: #333;
+        }
+
+        .sub-section {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sub-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        ul {
+            list-style: none;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 5px;
+            position: relative;
+        }
+
+        .red-link {
+            color: #e60000;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* IMAGES IN CONTENT */
+        .guide-image-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .guide-image-container img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            padding: 5px;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            flex: 1;
+            padding-top: 10px;
+        }
+
+        .sidebar h3 {
+            font-size: 16px;
+            font-weight: normal;
+            color: #666;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .news-item {
+            margin-bottom: 25px;
+        }
+
+        .news-date {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 3px;
+        }
+
+        .news-tag {
+            background-color: #ffcc00;
+            color: #fff;
+            font-size: 10px;
+            padding: 1px 5px;
+            border-radius: 2px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .news-link {
+            font-size: 13px;
+            color: #d65c5c;
+            text-decoration: none;
+            line-height: 1.4;
+            display: block;
+        }
+
+        .category-list li {
+            margin-bottom: 15px;
+        }
+
+        .category-list a {
+            color: #d65c5c;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        /* === FOOTER === */
+        .footer-links {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            font-size: 12px;
+            color: #ffffff;
+            border-top: 1px solid #eee;
+            background-color: #444444;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .green-bar {
+                display: none;
+            }
+
+            .global-header {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- === GLOBAL HEADER === -->
+    <header class="global-header">
+        <div class="header-left">
+            <h1>日本航空技術協会(JAEA)</h1>
+            <span>Specified Skilled Workers: Aviation Industry</span>
+        </div>
+        <div class="header-right">
+            <ul>
+        <a href="home.html">HOME</a>
+        <a href="examdetails.html">Exam details</a>
+                <li>Support</li>
+                <li><i class="fas fa-search"></i></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- === PAGE BANNER (Dark Grey) === -->
+    <div class="page-banner">
+        <div class="banner-inner">
+            <div class="green-bar"></div>
+            <h1 class="banner-title">試験案内(GH)</h1>
+            <div class="breadcrumbs">
+                <i class="fas fa-home"></i> Home <span>&gt;</span> サポート情報 <span>&gt;</span> 空港グランドハンドリング サポート情報
+                <span>&gt;</span> 試験案内(GH)
+            </div>
+        </div>
+    </div>
+
+    <!-- === CONTENT CONTAINER === -->
+    <div class="container">
+
+        <!-- MAIN CONTENT (LEFT) -->
+        <div class="main-content">
+            <div style="text-align: right; color: #999; font-size: 12px; margin-bottom: 20px;">2023.9.27</div>
+
+            <h2>1. 試験の概要</h2>
+
+            <div class="sub-section">
+                <div class="sub-title">A. 試験の目的</div>
+                <p>特定技能評価試験「航空分野：空港グランドハンドリング」は、日本の航空業のうち、空港グランドハンドリング業務で就労を希望する国内外の外国人に対して、在留資格付与の要件となる専門技能水準を確認するために行われます。
+                </p>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-title">B. 受験資格</div>
+                <p>試験を受けることができる者は、試験実施日当日において満17歳以上の外国人。</p>
+                <p class="note">
+                    ※ただし、日本国内で試験を実施する場合にあっては、在留資格を有する者を対象とし、退去強制令書の円滑な執行に協力するなどして法務大臣が告示で定める外国政府又は地域の権限ある機関の発行した旅券を所持していない者を除きます。
+                </p>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-title">C. 試験言語</div>
+                <p>筆記試験、実技試験、いずれの試験も「日本語」とします。</p>
+                <p class="note">ただし、専門用語等については他の言語で記載することもあります。</p>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-title">E. 実施方法</div>
+                <ul>
+                    <li>i. 筆記試験及び実技試験によって行います。</li>
+                    <li>ii. 筆記試験はペーパーテスト形式、真偽法（○×式）、選択法とします。</li>
+                    <li>iii. 実技試験は写真・イラスト等を用いた判断等試験とし、ペーパーテスト形式、選択法とします。</li>
+                </ul>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-title">F. 試験科目、試験範囲、試験時間、問題数</div>
+                <div style="margin-left: 20px;">
+                    <strong>i. 筆記試験</strong>
+                    <ul>
+                        <li>a. 試験科目
+                            <ul>
+                                <li>・ランプエリア内での安全・セキュリティー確保</li>
+                                <li>・貨物のハンドリング</li>
+                                <li>・手荷物のハンドリング</li>
+                                <li>・客室内清掃</li>
+                                <li>・誘導作業</li>
+                            </ul>
+                        </li>
+                        <li>b. 試験時間 : 45分</li>
+                        <li>c. 問題数 : 30問程度</li>
+                    </ul>
+
+                    <strong>ii. 実技試験</strong>
+                    <ul>
+                        <li>空港グランドハンドリング業務のうちの次に掲げる基本技術に関し、実務能力を有することを判定する。</li>
+                        <li>試験時間 : 30分</li>
+                        <li>問題数 : 15問程度</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>2. 試験日等</h2>
+            <div class="sub-section">
+                <div class="sub-title">A. 試験日</div>
+                <div class="red-link">▶ 開催情報を確認してください</div>
+            </div>
+            <div class="sub-section">
+                <div class="sub-title">B. 試験会場</div>
+                <div class="red-link">▶ 開催情報を確認してください</div>
+            </div>
+            <div class="sub-section">
+                <div class="sub-title">C. 試験開始時刻</div>
+                <div class="red-link">▶ 開催情報を確認してください</div>
+            </div>
+
+            <h2>3. 受験申込手続</h2>
+            <p>※「受験料の納付」および「受験登録」の２つの手続きが必要です。<br>以下の受験申込の「受験料の納付」および「受験登録」にしたがって手続きを行ってください。</p>
+
+            <div class="sub-section">
+                <div class="sub-title">A. 申込受付期間</div>
+                <div class="red-link">▶ 開催情報を確認してください</div>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-title">C. 受験申込</div>
+                <p>※「受験料の納付」および「受験登録」の２つの手続きが必要です。</p>
+
+                <div style="margin-left: 15px; margin-top: 15px;">
+                    <strong>i. 受験料の納付</strong>
+                    <ul>
+                        <li><span class="red-link">▶ 開催情報</span>に従い、受験料を納付してください。</li>
+                        <li>※受験料を納付しないと、受験できません。</li>
+                    </ul>
+                    <p class="note" style="color:#d65c5c;">
+                        注意：納付後の申込内容の変更やキャンセルはいかなる理由があった場合でも受け付けません。また、次に定める場合を除き、受験料は返却致しません。</p>
+                </div>
+
+                <div style="margin-left: 15px; margin-top: 20px;">
+                    <strong>ii. 受験登録</strong>
+                    <ul>
+                        <li>a. 受験料の納付を確認するための番号を要求するときがあります。必ず入力してください。</li>
+                        <li>b. <span class="red-link">開催情報</span>に従い、受験登録のページにアクセスしてください。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-title">d. 「顔写真」と「IDカードの写真」をアップロードしてください。</div>
+                <p class="note">※ファイルサイズ : 100KB～最大 3MB / ファイル形式 : jpg, jpeg, png</p>
+                <p class="note">※ファイルネーム : 半角英数字(half-width alphanumeric characters)</p>
+
+                <div style="margin-left: 20px; margin-top: 10px;">
+                    <strong>・ 顔写真</strong>
+                    <p class="note">※この写真が受付時の本人確認・合格証明書に使用されます。適切な写真を準備してください。</p>
+                    <ul>
+                        <li>本人を直接撮影したもの</li>
+                        <li>※パスポート等の「顔写真を撮影した写真」は不可</li>
+                        <li>3ヶ月以内に撮影したもの</li>
+                        <li>サイズは、
+                            <ul>
+                                <li>縦横=4:3</li>
+                                <li>人物の上左右に余白があるもの</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <!-- FACE PHOTO DIAGRAM SIMULATION -->
+                    <div class="guide-image-container">
+                        <div style="display: inline-block; border: 2px solid #555; padding: 10px;">
+                            <i class="fas fa-user" style="font-size: 80px; color: #20b2aa;"></i>
+                            <div style="margin-top: 5px; font-size: 10px; border-top: 1px solid #555; padding-top:2px;">
+                                <i class="fas fa-arrows-alt-h"></i> 3
+                            </div>
+                            <div style="font-size: 10px; float: right; margin-top: -60px; margin-right: -20px;">
+                                <i class="fas fa-arrows-alt-v"></i> 4
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-left: 20px; margin-top: 20px;">
+                    <strong>・ IDカードの写真</strong>
+                    <ul>
+                        <li>IDカードの種類は、<span class="red-link">開催情報を確認してください</span></li>
+                        <li>IDカードの記載内容を確認しますので、添付前に文字が判読できるか確認してください。</li>
+                    </ul>
+                    <p class="note">・海外から短期滞在で受験にくる場合はパスポートの「身分事項のページ」の写真を送ってください。</p>
+
+                    <!-- PASSPORT IMAGE -->
+                    <div class="guide-image-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Japan_Passport_Bio_Page_2020.jpg/640px-Japan_Passport_Bio_Page_2020.jpg"
+                            alt="Passport Sample" style="max-width: 300px; opacity: 0.7;">
+                        <div style="font-size: 11px; margin-top: 5px;">パスポート 身分事項のページ</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <p class="note">※在留カードが更新申請中の場合は更新申請中のスタンプがある在留カード裏面の写真、または更新申請にかかわるメールのコピーを追加で送ってください。</p>
+                <p class="note">※更新申請が確認できない場合、出入国在留管理庁に問い合わせる場合があります。</p>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-title">f. 「申し込む」ボタン</div>
+                <p>記入漏れや記入間違いがなければ「申し込む」ボタンをクリックしてください。</p>
+                <p class="note">※必須項目が入力されていないと申込手続きが完了しません。</p>
+                <p>※登録したメールアドレスに、受け付けた旨のメールが届きます。</p>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-title">g. 登録完了メール</div>
+                <p>当協会で登録情報を確認し問題がなければ、登録が完了した旨のメールをお送りします。</p>
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR (RIGHT) -->
+        <div class="sidebar">
+            <h3>お知らせ</h3>
+
+            <div class="news-item">
+                <div class="news-date">15 Dec 2025</div>
+                <a href="#" class="news-link"><span class="news-tag">NEW</span>【令和7年11-12月実施
+                    (国内)】「空港グランドハンドリング」1号試験結果について</a>
+            </div>
+
+            <div class="news-item">
+                <div class="news-date">15 Dec 2025</div>
+                <a href="#" class="news-link"><span class="news-tag">NEW</span>【令和7年11月実施
+                    (国内)】「空港グランドハンドリング」2号試験結果について</a>
+            </div>
+
+            <div class="news-item">
+                <div class="news-date">12 Dec 2025</div>
+                <a href="#" class="news-link"><span
+                        class="news-tag">NEW</span>特定技能2号評価試験において不合格となった1号特定技能外国人の関する措置について</a>
+            </div>
+
+            <div class="news-item">
+                <div class="news-date">9 Nov 2025</div>
+                <a href="#" class="news-link"><span class="news-tag">NEW</span>【令和7年10月実施
+                    (フィリピン)】「空港グランドハンドリング」1号試験結果について</a>
+            </div>
+
+            <div class="news-item">
+                <div class="news-date">13 Oct 2025</div>
+                <a href="#" class="news-link"><span class="news-tag">NEW</span>【令和7年9月実施
+                    (インドネシア)】「空港グランドハンドリング」1号試験結果について</a>
+            </div>
+
+            <h3 style="margin-top: 50px;">カテゴリー</h3>
+            <ul class="category-list" style="list-style: none; margin-left: 0;">
+                <li><a href="#">グランドハンドリング (32)</a></li>
+                <li><a href="#">Indonesia (3)</a></li>
+                <li><a href="#">Nepal (3)</a></li>
+                <li><a href="#">Philippine (7)</a></li>
+                <li><a href="#">Sri Lanka (3)</a></li>
+                <li><a href="#">名古屋 (2)</a></li>
+                <li><a href="#">大阪 (12)</a></li>
+                <li><a href="#">東京 (15)</a></li>
+                <li><a href="#">福岡 (7)</a></li>
+                <li><a href="#">未分類 (4)</a></li>
+                <li><a href="#">航空機整備 (6)</a></li>
+                <li><a href="#">Mongolia (4)</a></li>
+                <li><a href="#">Philippine_ (2)</a></li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- === FOOTER === -->
+    <div class="footer-links">Legal Policy / Terms of Service / Privacy Policy / FAQ</div>
+
+</body>
+
+</html>

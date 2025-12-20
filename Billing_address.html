@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Process</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* General Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            background-color: #030b26;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* LOGO */
+        .header-logo {
+            text-align: center;
+            padding: 30px 0;
+            color: #fff;
+        }
+
+        .header-logo i {
+            font-size: 50px;
+            vertical-align: middle;
+            margin-right: 15px;
+        }
+
+        .header-text {
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .header-sub {
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .header-main {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* PROGRESS BAR */
+        .progress-bar-container {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            display: flex;
+            background-color: #ddd;
+            height: 40px;
+        }
+
+        .step {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-color: #eee;
+            color: #888;
+            font-size: 14px;
+            font-weight: bold;
+            clip-path: polygon(95% 0, 100% 50%, 95% 100%, 0% 100%, 5% 50%, 0% 0%);
+            margin-right: -15px;
+            z-index: 1;
+        }
+
+        .step:first-child {
+            clip-path: polygon(95% 0, 100% 50%, 95% 100%, 0% 100%, 0% 0%);
+            z-index: 4;
+        }
+
+        .step:nth-child(2) {
+            z-index: 3;
+        }
+
+        .step:nth-child(3) {
+            z-index: 2;
+        }
+
+        .step:nth-child(4) {
+            z-index: 1;
+            clip-path: polygon(100% 0, 100% 100%, 0% 100%, 5% 50%, 0% 0%);
+        }
+
+        .step.active {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+
+        /* FORM CONTAINER */
+        .container {
+            background-color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 4px;
+            min-height: 400px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 20px;
+            margin: 30px 0 20px;
+        }
+
+        .form-row {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .label-col {
+            width: 200px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .input-col {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .input-error {
+            border: 2px solid #ff4444 !important;
+            background-color: #fff0f0;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+            margin-left: 25px;
+        }
+
+        .optional-badge {
+            background-color: #eee;
+            color: #666;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 2px;
+            margin-left: 5px;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn-blue {
+            background-color: #0066cc;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 400px;
+            transition: 0.3s;
+        }
+
+        .btn-blue:hover {
+            background-color: #0052a3;
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        /* Payment Specific */
+        .payment-option {
+            border: 1px solid #eee;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        .payment-icons {
+            margin-left: 15px;
+            font-size: 24px;
+            color: #003366;
+            display: flex;
+            gap: 10px;
+        }
+
+        .badge-100 {
+            background-color: #eee;
+            font-size: 12px;
+            padding: 2px 8px;
+            margin-left: 15px;
+            border-radius: 4px;
+        }
+
+        /* CONFIRM PAGE STYLES */
+        .summary-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #eee;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .summary-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .summary-label {
+            width: 150px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .terms-box {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .terms-text {
+            color: #0066cc;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* COMPLETE PAGE STYLES */
+        .complete-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .order-number-box {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 500px;
+            text-align: center;
+            font-size: 18px;
+            border: 1px solid #eee;
+            color: #555;
+        }
+
+        .thank-you-text {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .email-info {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* SIGN UP BANNER STYLE (Green Box) */
+        .signup-banner {
+            background-color: #1a4d4d;
+            /* Dark Green */
+            color: #fff;
+            padding: 20px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .signup-circle {
+            background-color: #5cd6d6;
+            /* Teal */
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid #0f2e2e;
+        }
+
+        .signup-btn {
+            background: #ffcc00;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #d32f2f;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .signup-text {
+            font-size: 14px;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        .learn-more-btn {
+            background-color: #ff6666;
+            border: none;
+            color: #fff;
+            padding: 5px 10px;
+            margin-top: 10px;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* SECTIONS DISPLAY CONTROL */
+        #payment-section,
+        #confirm-section,
+        #complete-section {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+
+            .form-row,
+            .signup-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .signup-banner {
+                align-items: center;
+                text-align: center;
+            }
+
+            .label-col {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-logo">
+        <i class="fas fa-plane-departure"></i>
+        <div class="header-text">
+            <div class="header-sub">公益社団法人</div>
+            <div class="header-main">日本航空技術協会</div>
+        </div>
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="step active" id="step-shipping">Shipping Address</div>
+        <div class="step" id="step-payment">Payment Methods</div>
+        <div class="step" id="step-confirm">Confirm</div>
+        <div class="step" id="step-complete">Complete</div>
+    </div>
+
+    <div class="container">
+
+        <!-- === STEP 1: ADDRESS === -->
+        <div id="address-section">
+            <h2>Billing Address</h2>
+
+            <div class="form-row">
+                <div class="label-col">Name</div>
+                <div class="input-col">
+                    <input type="text" id="lname" placeholder="last">
+                    <input type="text" id="fname" placeholder="first">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Postal code</div>
+                <div class="input-col">
+                    <input type="text" id="postal" value="1500011" style="max-width: 150px;">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Country</div>
+                <div class="input-col">
+                    <select id="country">
+                        <option value="LK">SRI LANKA</option>
+                        <option value="JP" selected>JAPAN</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Address1</div>
+                <div class="input-col">
+                    <input type="text" id="addr1" placeholder="City">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Address2</div>
+                <div class="input-col">
+                    <input type="text" id="addr2" placeholder="Address">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Phone Number</div>
+                <div class="input-col">
+                    <input type="text" id="phone" placeholder="0354687736" style="max-width: 200px;">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Email Address</div>
+                <div class="input-col">
+                    <input type="email" id="email" placeholder="sample@stores.jp">
+                </div>
+            </div>
+
+            <h3>Shipping Address</h3>
+            <div class="form-row">
+                <div class="label-col">Shipping</div>
+                <div class="input-col radio-group">
+                    <label class="radio-option"><input type="radio" name="shipping" checked> Same as billing
+                        address</label>
+                    <label class="radio-option"><input type="radio" name="shipping"> Use a different billing
+                        address</label>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn-blue" onclick="goToPayment()">Select a payment method</button>
+            </div>
+
+            <div class="footer-links">Please refer to the Legal Policy regarding order delivery dates.</div>
+        </div>
+
+        <!-- === STEP 2: PAYMENT === -->
+        <div id="payment-section">
+            <h2>Payment</h2>
+            <div class="payment-option">
+                <input type="radio" name="payment" id="cc" checked>
+                <label for="cc" style="display:flex; align-items:center; width:100%; margin-left:10px; cursor:pointer;">
+                    Credit Card
+                    <div class="payment-icons"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i
+                            class="fab fa-cc-amex"></i></div>
+                    <span class="badge-100">Available over 100 JPY</span>
+                </label>
+            </div>
+            <div class="payment-option">
+                <input type="radio" name="payment" id="pp">
+                <label for="pp" style="margin-left:10px; cursor:pointer; width:100%;">PayPal</label>
+            </div>
+            <div class="btn-container">
+                <button class="btn-blue" onclick="goToConfirm()">Next</button>
+            </div>
+        </div>
+
+        <!-- === STEP 3: CONFIRM === -->
+        <div id="confirm-section">
+            <h2>Confirm</h2>
+
+            <h3>Shipping Address</h3>
+            <!-- Data will be auto-filled here -->
+            <div class="summary-box">
+                <div class="summary-row">
+                    <div class="summary-label">Name:</div>
+                    <div id="conf-name"></div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Postal Code:</div>
+                    <div id="conf-postal"></div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Address:</div>
+                    <div id="conf-addr"></div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Phone:</div>
+                    <div id="conf-phone"></div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Email:</div>
+                    <div id="conf-email"></div>
+                </div>
+            </div>
+
+            <div class="terms-box">
+                <div class="terms-text">Please agree to the Terms of Service, Privacy Policy.</div>
+                <div style="margin-bottom: 20px;">
+                    <input type="checkbox" id="terms-check"
+                        style="width: auto; transform: scale(1.5); margin-right: 10px;">
+                    <label for="terms-check">I agree these terms (required)</label>
+                </div>
+                <button class="btn-blue" style="max-width: 300px;" onclick="processCheckout()">Checkout</button>
+            </div>
+
+            <div class="footer-links">Please refer to the Legal Policy regarding order delivery dates.</div>
+        </div>
+
+        <!-- === STEP 4: COMPLETE === -->
+        <div id="complete-section">
+            <div class="complete-message">
+                <div class="thank-you-text">Thank you for your purchase</div>
+                <div class="email-info">
+                    We'll send the [Purchase Confirmation] to your e-mail address soon.<br>
+                    If you can't get the e-mail, please contact us.
+                </div>
+
+                <div class="order-number-box">
+                    Order number: <span style="font-weight:bold; color:#000;">1127589972</span>
+                </div>
+
+                <div style="text-align: right; margin-top: 20px;">
+                    <button
+                        style="background:#3b5998; color:white; border:none; padding:5px 10px; border-radius:3px;"><i
+                            class="fab fa-facebook"></i> Share</button>
+                    <button
+                        style="background:#1da1f2; color:white; border:none; padding:5px 10px; border-radius:3px;"><i
+                            class="fab fa-twitter"></i> Tweet</button>
+                </div>
+            </div>
+            <!-- SIGN UP BANNER (From Image 3) -->
+            <div class="signup-banner">
+                <div class="signup-circle">
+                    <!-- Methana click karahamath hi.html ekata yanna onenam meka danna: -->
+                    <button class="signup-btn" onclick="location.href='hi.html'">Sign up<br>here!</button>
+                </div>
+                <div class="signup-text">
+                    <div style="font-size:16px; margin-bottom:5px;">Registration is from here</div>
+                    <div>Order number: 1127589972</div>
+                    <div style="font-size:12px; margin-top:5px; color:#ccc;">Photo ID and ID Card photo required.</div>
+                    
+                    <!-- Me thiyenne oya illapu wenasakireema -->
+                    <button class="learn-more-btn" onclick="location.href='hi.html'">LEARN MORE ></button>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="btn-blue" style="background:#333;" onclick="location.reload()">Back to Top</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-links">Legal Policy / Terms of Service / Privacy Policy / FAQ</div>
+
+    <script>
+        // === 1. Validate and Go to Payment ===
+        function goToPayment() {
+            // Get fields
+            const requiredIds = ['lname', 'fname', 'postal', 'country', 'addr1', 'addr2', 'phone', 'email'];
+            let isValid = true;
+
+            requiredIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el.value.trim() === "") {
+                    el.classList.add('input-error');
+                    isValid = false;
+                } else {
+                    el.classList.remove('input-error');
+                }
+            });
+
+            if (isValid) {
+                // Switch Tabs
+                document.getElementById('address-section').style.display = 'none';
+                document.getElementById('payment-section').style.display = 'block';
+
+                document.getElementById('step-shipping').classList.remove('active');
+                document.getElementById('step-payment').classList.add('active');
+                window.scrollTo(0, 0);
+            } else {
+                alert("Please fill in all required fields.");
+            }
+        }
+
+        // === 2. Go to Confirm (Auto-fill Data) ===
+        function goToConfirm() {
+            // Get Values from Step 1
+            const fullName = document.getElementById('lname').value + " " + document.getElementById('fname').value;
+            const fullAddr = document.getElementById('addr1').value + ", " + document.getElementById('addr2').value + ", " + document.getElementById('country').value;
+            const postal = document.getElementById('postal').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+
+            // Set Values in Confirm Section
+            document.getElementById('conf-name').innerText = fullName;
+            document.getElementById('conf-postal').innerText = postal;
+            document.getElementById('conf-addr').innerText = fullAddr;
+            document.getElementById('conf-phone').innerText = phone;
+            document.getElementById('conf-email').innerText = email;
+
+            // Switch Tabs
+            document.getElementById('payment-section').style.display = 'none';
+            document.getElementById('confirm-section').style.display = 'block';
+
+            document.getElementById('step-payment').classList.remove('active');
+            document.getElementById('step-confirm').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // === 3. Process Checkout & Send Emails ===
+        function processCheckout() {
+            const terms = document.getElementById('terms-check');
+            const userEmail = document.getElementById('email').value;
+
+            if (!terms.checked) {
+                alert("Please agree to the terms.");
+                return;
+            }
+
+            // SIMULATE EMAILS BEING SENT
+            alert("PROCESSING...\n\n1. Sending 'Payment Successful' email to: " + userEmail + "\n2. Sending 'Sign Up Link' email to: " + userEmail);
+
+            // Switch to Complete Tab
+            document.getElementById('confirm-section').style.display = 'none';
+            document.getElementById('complete-section').style.display = 'block';
+
+            document.getElementById('step-confirm').classList.remove('active');
+            document.getElementById('step-complete').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // === 4. Open Sign Up Page (New Tab) ===
+        function openSignUpPage() {
+            // This simulates opening the link found in the email or the banner
+            const newWindow = window.open("", "_blank");
+            newWindow.document.write("<h1>Membership Sign Up Page</h1><p>Welcome! Please upload your ID photos here.</p>");
+        }
+    </script>
+
+</body>
+
+</html>

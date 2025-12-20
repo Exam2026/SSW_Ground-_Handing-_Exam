@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本航空技術協会(JAEA) - Specified Skilled Workers</title>
+    <!-- අයිකන සඳහා FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* මූලික සැකසුම් */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-bar {
+            width: 5px;
+            height: 40px;
+            background-color: #00a54f;
+            margin-right: 15px;
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            color: #d9534f;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .logo-text span {
+            font-size: 12px;
+            color: #999;
+            display: block;
+        }
+
+        .nav-menu ul {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .nav-menu li:hover {
+            color: #d9534f;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .hero-overlay {
+            width: 80%;
+            max-width: 900px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-overlay-inner {
+            border-top: 1px solid #fff;
+            border-bottom: 1px solid #fff;
+            padding: 15px 0;
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            gap: 40px;
+        }
+
+        .main-content {
+            flex: 3;
+        }
+
+        .sidebar {
+            flex: 1;
+            padding-left: 20px;
+            border-left: 1px solid #f0f0f0;
+        }
+
+        /* --- CARD STYLES (මෙහි වෙනස්කම් කර ඇත) --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .card {
+            background: #fff;
+            margin-bottom: 20px;
+        }
+
+        /* Image Wrapper & Overlay Effects */
+        .card-image-link {
+            display: block;
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        /* The Dark Overlay with Icon (මුලින් නොපෙනේ) */
+        .hover-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            /* කළු පැහැති ආවරණය */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            /* සැඟවී ඇත */
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+
+        .hover-overlay i {
+            color: #fff;
+            font-size: 24px;
+            border: 2px solid #fff;
+            padding: 10px;
+            border-radius: 50%;
+            /* රවුම් හැඩය */
+        }
+
+        /* Mouse එක ගෙන ගිය විට Overlay එක පෙනෙන ලෙස සැකසීම */
+        .card-image-link:hover .hover-overlay {
+            opacity: 1;
+        }
+
+        /* Metadata (Admin/Date) - Overlay එකට උඩින් පෙන්වීමට z-index භාවිතා කරයි */
+        .card-meta {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            /* යට කොටස ටිකක් අඳුරු කිරීමට */
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            z-index: 3;
+            /* Overlay එකට වඩා ඉහලින් */
+        }
+
+        .card-meta i {
+            margin-right: 5px;
+        }
+
+        /* Text Content */
+        .card-content {
+            padding-top: 15px;
+        }
+
+        /* Title Link Styles */
+        .card-title a {
+            font-size: 20px;
+            color: #333;
+            font-weight: normal;
+            line-height: 1.4;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Title Hover Effect (රතු පාට වීම) */
+        .card-title a:hover {
+            color: #d9534f;
+            /* රතු වර්ණය */
+            text-decoration: none;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: #f2f2f2;
+            color: #666;
+            font-size: 12px;
+            border-radius: 2px;
+        }
+
+        .read-more-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Sidebar & Footer Styles (කලින් කෝඩ් එකේ පරිදිම) */
+        .widget {
+            margin-bottom: 40px;
+        }
+
+        .widget-title {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .news-list li {
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .news-date {
+            color: #999;
+            display: block;
+            font-size: 11px;
+        }
+
+        .badge-new {
+            background-color: #ffcc00;
+            color: #fff;
+            padding: 1px 4px;
+            font-size: 10px;
+            margin-right: 5px;
+        }
+
+        .cat-list li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #eee;
+            font-size: 13px;
+            color: #d9534f;
+        }
+
+        footer {
+            background-color: #222;
+            color: #888;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 50px 0;
+        }
+
+        .pagination span {
+            padding: 5px 10px;
+            margin: 0 2px;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            color: #d9534f;
+            cursor: pointer;
+        }
+
+        .pagination span.active {
+            background: #fff;
+            color: #333;
+            border-color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-bar"></div>
+            <div class="logo-text">
+                <h1>日本航空技術協会(JAEA)</h1>
+                <span>Specified Skilled Workers:Aviation Industry</span>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                        <a href="home.html">ホーム</a>
+                <li>受入機関様へ</li>
+                <li>サポート情報</li>
+                <li><i class="fas fa-search"></i></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay">
+            <div class="hero-overlay-inner">
+                <h2>日本航空技術協会(JAEA)</h2>
+                <p>Specified Skilled Workers:Aviation Industry</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <main class="main-content">
+            <div class="cards-grid">
+
+                <!-- Card 1 -->
+                <div class="card">
+                    <!-- Image Link -->
+                    <a href="examdetails.html" class="card-image-link">
+                        <img src="https://exam.jaea.or.jp/wp-content/uploads/2025/12/20260124.png" alt="Sri Lanka Exam">
+
+                        <!-- Hover Overlay with Link Icon -->
+                        <div class="hover-overlay">
+                            <i class="fas fa-link"></i>
+                        </div>
+
+                        <!-- Metadata -->
+                        <div class="card-meta">
+                            <span><i class="fas fa-user"></i> adminexam</span>
+                            <span><i class="far fa-clock"></i> 2025年12月11日</span>
+                            <span style="width:100%; margin-top:5px;"><i class="far fa-folder"></i> 未分類</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content">
+                        <!-- Heading Link -->
+                        <h3 class="card-title">
+                            <a href="examdetails.html">開催日：<br>2026/1/24(土)&25(日)<br>申込期間：12/27~1/10</a>
+                        </h3>
+                        <p class="card-desc">特���技能評価試験【空港グランドハンドリング】Sri Lanka開催 Specified Skilled Worker's EXAM...</p>
+                        <a href="examdetails.html" class="read-more-btn">Read more &nbsp; ></a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <a href="examdetails.html" class="card-image-link">
+                        <img src="https://exam.jaea.or.jp/wp-content/uploads/2025/10/20251125.png" alt="Tokyo Exam">
+                        <div class="hover-overlay">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <div class="card-meta">
+                            <span><i class="fas fa-user"></i> adminexam</span>
+                            <span><i class="far fa-clock"></i> 2025年10月6日</span>
+                            <span style="width:100%; margin-top:5px;"><i class="far fa-folder"></i> グランドハンドリング</span>
+                        </div>
+                    </a>
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <a href="examdetails.html">開催日：<br>2025/11/25(火),27(木)...<br>申込期間：11/2~11/11</a>
+                        </h3>
+                        <p class="card-desc">特定技能評価試験【空港グランドハンドリング】東京・千葉・福岡・大阪 Specified Skilled...</p>
+                        <a href="examdetails.html" class="read-more-btn">Read more &nbsp; ></a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <a href="examdetails.html" class="card-image-link">
+                        <img src="https://via.placeholder.com/400x300/333/fff?text=NOV+26+TOKYO" alt="Tokyo Exam 2">
+                        <div class="hover-overlay">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <div class="card-meta">
+                            <span><i class="fas fa-user"></i> adminexam</span>
+                            <span><i class="far fa-clock"></i> 2025年10月6日</span>
+                            <span style="width:100%; margin-top:5px;"><i class="far fa-folder"></i> 未分類</span>
+                        </div>
+                    </a>
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <a href="examdetails.html">開催日：2025/11/26(水)<br>申込期間：10/21~10/28</a>
+                        </h3>
+                        <p class="card-desc">特定技能2号評価試験【空港グランドハンドリング】東京開催 Specified Skilled Worker's...</p>
+                        <a href="examdetails.html" class="read-more-btn">Read more &nbsp; ></a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card">
+                    <a href="examdetails.html" class="card-image-link">
+                        <img src="https://exam.jaea.or.jp/wp-content/uploads/2025/10/20251025.png"
+                            alt="Philippines Exam">
+                        <div class="hover-overlay">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <div class="card-meta">
+                            <span><i class="fas fa-user"></i> adminexam</span>
+                            <span><i class="far fa-clock"></i> 2025年9月22日</span>
+                            <span style="width:100%; margin-top:5px;"><i class="far fa-folder"></i> Philippine</span>
+                        </div>
+                    </a>
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <a href="examdetails.html">開催日：<br>2025/10/25(土),26(日)...<br>申込期間：10/3~10/11</a>
+                        </h3>
+                        <p class="card-desc">特定技能評価試験【空港グランドハンドリング】Philippines開催 Specified Skilled Worker's...</p>
+                        <a href="examdetails.html" class="read-more-btn">Read more &nbsp; ></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pagination">
+                <span class="active">1</span><span>2</span><span>3</span><span>...</span><span>11</span><span>></span>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h3 class="widget-title">お知らせ</h3>
+                <ul class="news-list">
+                    <li><span class="news-date">15 Dec 2025</span><a href="#"><span class="badge-new">NEW</span>
+                            【令和7年11-12月実施】</a></li>
+                    <li><span class="news-date">15 Dec 2025</span><a href="#">（国内）】『空港グランドハンドリング』1号試験結果について</a></li>
+                    <li><span class="news-date">12 Dec 2025</span><a href="#"><span class="badge-new">NEW</span>
+                            特定技能２号評価試験において...</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h3 class="widget-title">カテゴリー</h3>
+                <ul class="cat-list">
+                    <li>グランドハンドリング <span>(32)</span></li>
+                    <li>Indonesia <span>(3)</span></li>
+                    <li>Sri Lanka <span>(3)</span></li>
+                    <li>Tokyo <span>(15)</span></li>
+                    <li>名古屋 <span>(2)</span></li>
+                    <li>大阪 <span>(12)</span></li>
+                    <li>東京 <span>(15)</span></li>
+                    <li>福岡 <span>(7)</span></li>
+                    <li>福岡 <span>(7)</span></li>
+                    <li>未分類 <span>(4)</span></li>
+                    <li>航空機整備 <span>(6)</span></li>
+                    <li>Mongolia <span>(4)</span></li>
+                    <li>Philippine‗ <span>(2)</span></li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>Contact Us | Powered by Anima & WordPress</p>
+    </footer>
+
+</body>
+
+</html>

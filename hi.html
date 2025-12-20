@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSW Exam Application Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* GENERAL RESET */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-left h1 {
+            color: #cc0000;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .header-left span {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .header-right ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #666;
+            align-items: center;
+        }
+
+        /* HERO BANNER */
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 250px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            font-size: 28px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px 40px;
+            border-left: 5px solid #00cc66;
+            width: 80%;
+            max-width: 900px;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            display: flex;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .main-content {
+            flex: 3;
+        }
+
+        .sidebar {
+            flex: 1;
+        }
+
+        /* FORM STYLES */
+        .page-title {
+            font-size: 24px;
+            color: #555;
+            margin-bottom: 30px;
+            border-left: 5px solid #00b33c;
+            padding-left: 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #555;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-icon {
+            background-color: #f0fdf4;
+            color: #00b33c;
+            border: 1px solid #00b33c;
+            padding: 2px 5px;
+            font-size: 12px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .badge-required {
+            background-color: #ff0000;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 2px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .badge-optional {
+            background-color: #999;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 2px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #f5f5f5;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .photo-placeholder {
+            margin-top: 10px;
+            width: 100px;
+            height: 120px;
+            background-color: #e0f2f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #009999;
+            color: #009999;
+            font-size: 40px;
+        }
+
+        /* SUBMIT BUTTON */
+        .submit-section {
+            background-color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .submit-btn {
+            background-color: #006622;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 15px 80px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 400px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #004d1a;
+        }
+
+        /* SIDEBAR */
+        .sidebar h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .news-item {
+            margin-bottom: 20px;
+            border-bottom: 1px dotted #ccc;
+            padding-bottom: 10px;
+        }
+
+        .news-date {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .news-tag {
+            background-color: #ffcc00;
+            font-size: 10px;
+            padding: 1px 4px;
+            margin-right: 5px;
+        }
+
+        .news-link {
+            font-size: 13px;
+            color: #cc6666;
+            text-decoration: none;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* === POP UP MODAL STYLES === */
+        .modal-overlay {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            /* Semi-transparent black */
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-box {
+            background-color: #fff;
+            width: 400px;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .modal-icon {
+            font-size: 50px;
+            color: #28a745;
+            /* Success Green */
+            margin-bottom: 20px;
+        }
+
+        .modal-title-jp {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .modal-title-en {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .modal-msg {
+            font-size: 14px;
+            color: #555;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+        }
+
+        .close-modal-btn {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .close-modal-btn:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-left">
+            <h1>日本航空技術協会(JAEA)</h1>
+            <span>Specified Skilled Workers: Aviation Industry</span>
+        </div>
+        <div class="header-right">
+            <ul>
+        <a href="home.html">HOME</a> 
+                <li>Support</li>
+                <li><i class="fas fa-search"></i></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO IMAGE -->
+    <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-title">
+            特定技能評価試験申し込みフォーム【LKA】
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- FORM CONTENT -->
+        <div class="main-content">
+            <h2 class="page-title">SSW Exam Application Form</h2>
+
+            <!-- PAYMENT CONFIRMATION -->
+            <div class="section-title">
+                <span class="section-icon">F0<br>dd</span> Payment confirmation
+            </div>
+
+            <div class="form-group">
+                <label>STORES 「Order number」 <span class="badge-required">必須</span></label>
+                <input type="text" placeholder="0000000000">
+                <div class="helper-text">※It's written in the email STORES sent you</div>
+            </div>
+
+            <!-- CONTACT INFORMATION -->
+            <div class="section-title">
+                <span class="section-icon">F0<br>dd</span> Contact information
+            </div>
+
+            <div class="form-group">
+                <label>Email address <span class="badge-required">必須</span></label>
+                <input type="email" placeholder="e.g : abcd@example.jp">
+                <div class="helper-text">※We will send the admission ticket and exam results to this email address.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Phone number <span class="badge-required">必須</span></label>
+                <input type="text" placeholder="Cell phone number">
+            </div>
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="section-title">
+                <span class="section-icon">F0<br>dd</span> Personal information of applicants
+            </div>
+
+            <div class="form-group">
+                <label>ID Type <span class="badge-required">必須</span></label>
+                <select>
+                    <option>Please select</option>
+                    <option>Passport</option>
+                    <option>National ID</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>ID number <span class="badge-required">必須</span></label>
+                <input type="text" placeholder="e.g : AA12345678">
+            </div>
+
+            <div class="form-group">
+                <label>Full Name(Last Name,+First Name+Middle Name) <span class="badge-required">必須</span></label>
+                <input type="text" placeholder="e.g : Yamada TARO">
+            </div>
+
+            <div class="form-group">
+                <label>Date of birth <span class="badge-required">必須</span></label>
+                <input type="date">
+            </div>
+
+            <div class="form-group">
+                <label>SEX <span class="badge-required">必須</span></label>
+                <div class="radio-group">
+                    <div class="radio-item"><input type="radio" name="sex"> Male</div>
+                    <div class="radio-item"><input type="radio" name="sex"> Female</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div style="font-size:18px; margin-bottom:10px; color:#666;">Please check <span style="color:red;">the
+                        exam guide</span> for attached photos</div>
+
+                <label>Face photo <span class="badge-required">必須</span></label>
+                <input type="file" id="face-photo">
+                <div class="photo-placeholder"><i class="fas fa-user"></i></div>
+            </div>
+
+            <div class="form-group">
+                <label>A photo of your ID <span class="badge-required">必須</span></label>
+                <input type="file" id="id-photo">
+                <div class="photo-placeholder" style="width:150px; height:100px;"><i class="fas fa-id-card"></i></div>
+            </div>
+
+            <!-- OTHER INFORMATION -->
+            <div class="section-title">
+                <span class="section-icon">F0<br>dd</span> Other information
+            </div>
+
+            <div class="form-group">
+                <label>Have you passed the Japanese Language Proficiency Test? <span
+                        class="badge-optional">任意</span></label>
+                <div class="radio-group">
+                    <div class="radio-item"><input type="radio" name="jlpt"> Yes (はい)</div>
+                    <div class="radio-item"><input type="radio" name="jlpt" checked> No (いいえ)</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Do you have a driver's license? <span class="badge-optional">任意</span></label>
+                <div class="radio-group">
+                    <div class="radio-item"><input type="radio" name="driver"> Yes (はい)</div>
+                    <div class="radio-item"><input type="radio" name="driver" checked> No (いいえ)</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Do you have a job set up in Japan? <span class="badge-optional">任意</span></label>
+                <div class="radio-group">
+                    <div class="radio-item"><input type="radio" name="job"> Yes (はい)</div>
+                    <div class="radio-item"><input type="radio" name="job" checked> No (いいえ)</div>
+                </div>
+            </div>
+
+            <!-- SUBMIT AREA -->
+            <div style="margin-top:40px; padding:20px; border:1px solid #eee;">
+                <div style="color:#cc0000; font-weight:bold; margin-bottom:10px;">受験のルール確認 (Exam Rule Confirmation)
+                </div>
+                <div style="font-size:12px; margin-bottom:15px;">
+                    注意：企業や学校が複数名の一括申込を行う場合...
+                </div>
+                <div style="display:flex; align-items:flex-start; gap:10px;">
+                    <input type="checkbox" id="rules">
+                    <label for="rules" style="font-weight:normal; font-size:13px;">
+                        <span style="color:#cc0000;">受験のルールに、同意(vを入れてください)の上送信します。</span><br>
+                        After you agree to (put a check) <span style="color:red;">the exam rules</span> press the submit
+                        button.
+                    </label>
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <!-- Button triggers the function showSuccessPopup() -->
+                <button class="submit-btn" onclick="showSuccessPopup()">この内容で送信する。 To SEND</button>
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h4>お知らせ (News)</h4>
+            <div class="news-item">
+                <div class="news-date">22DEC2023</div>
+                <a href="#" class="news-link"><span class="news-tag">NEW</span>【令和5年12月実施 (海外・フィリピン)】試験結果について</a>
+            </div>
+            <div class="news-item">
+                <div class="news-date">01DEC2023</div>
+                <a href="#" class="news-link"><span class="news-tag">NEW</span>2023年度計画にスリランカを追加</a>
+            </div>
+            <div class="news-item">
+                <div class="news-date">27NOV2023</div>
+                <a href="#" class="news-link"><span class="news-tag">NEW</span>2024上半期試験計画</a>
+            </div>
+            <div style="margin-top:40px;">
+                <h4>カテゴリー</h4>
+                <div style="font-size:14px; color:#cc6666;">
+                    Indonesia (1)<br>大阪 (5)<br>東京 (8)<br>福岡 (1)<br>航空機整備 (2)<br>Mongolia (2)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === POPUP MODAL HTML === -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-box">
+            <i class="fas fa-check-circle modal-icon"></i>
+            <div class="modal-title-jp">ありがとうございます</div>
+            <div class="modal-title-en">Arigatou gozaimasu</div>
+
+            <div class="modal-msg">
+                We have received your application.<br>
+                A confirmation email has been sent to your address.<br><br>
+                確認メールを送信しました。
+            </div>
+
+            <button class="close-modal-btn" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR POPUP -->
+    <script>
+        function showSuccessPopup() {
+            // Check if checkbox is checked (optional, but good practice)
+            const checkbox = document.getElementById('rules');
+            if (!checkbox.checked) {
+                alert("Please agree to the exam rules first.");
+                return;
+            }
+
+            // Show the modal
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        function closePopup() {
+            // Hide the modal
+            document.getElementById('successModal').style.display = 'none';
+        }
+    </script>
+
+</body>
+
+</html>

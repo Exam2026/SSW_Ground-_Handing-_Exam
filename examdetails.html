@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特定技能評価試験【空港グランドハンドリング】Sri Lanka開催 - Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- General Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-bar {
+            width: 5px;
+            height: 40px;
+            background-color: #00a54f;
+            margin-right: 15px;
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            color: #d9534f;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .logo-text span {
+            font-size: 12px;
+            color: #999;
+            display: block;
+        }
+
+        .nav-menu ul {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .nav-menu li:hover {
+            color: #d9534f;
+            cursor: pointer;
+        }
+
+        /* --- Hero Image --- */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .hero-overlay {
+            width: 80%;
+            max-width: 900px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-overlay-inner {
+            border-top: 1px solid #fff;
+            border-bottom: 1px solid #fff;
+            padding: 15px 0;
+        }
+
+        .hero-overlay h2 {
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        .hero-overlay p {
+            font-size: 14px;
+            font-weight: 300;
+            color: #ccc;
+        }
+
+        /* --- Page Header --- */
+        .page-header-section {
+            background-color: #555;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cat-label {
+            background-color: #d9534f;
+            color: #fff;
+            padding: 5px 15px;
+            font-size: 12px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .page-header-content h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .page-header-content p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .page-meta {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .page-meta i {
+            margin-left: 15px;
+        }
+
+        /* --- Container --- */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            gap: 40px;
+        }
+
+        .main-content {
+            flex: 3;
+        }
+
+        .sidebar {
+            flex: 1;
+            padding-left: 20px;
+            border-left: 1px solid #f0f0f0;
+        }
+
+        /* --- Content Styles --- */
+        .detail-title {
+            font-size: 22px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .detail-subtitle {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .btn-grid {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .black-btn {
+            background: #333;
+            color: #fff;
+            padding: 10px 15px;
+            font-size: 12px;
+            flex: 1;
+            text-align: center;
+            border-radius: 3px;
+            min-width: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .black-btn span {
+            font-size: 10px;
+            display: block;
+            opacity: 0.7;
+        }
+
+        .black-btn:hover {
+            background: #555;
+        }
+
+        .warning-section {
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .text-red {
+            color: #d9534f;
+            font-weight: bold;
+        }
+
+        .text-blue {
+            color: #0056b3;
+            font-weight: bold;
+        }
+
+        .payment-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .payment-icons img {
+            height: 50px;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #d9534f;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: #d9534f;
+            position: relative;
+        }
+
+        .slash {
+            position: absolute;
+            width: 3px;
+            height: 100%;
+            background: #d9534f;
+            transform: rotate(45deg);
+        }
+
+        /* Exam Guide Box */
+        .exam-guide-box {
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .guide-header {
+            background-color: #fff8dc;
+            border-left: 5px solid #d9534f;
+            padding: 10px 15px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .info-block {
+            margin-bottom: 25px;
+            font-size: 14px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 15px;
+        }
+
+        .info-block h4 {
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .info-list {
+            padding-left: 20px;
+        }
+
+        .info-list li {
+            margin-bottom: 15px;
+            list-style: disc;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .time-table {
+            margin-left: 20px;
+            margin-top: 10px;
+            border-left: 2px solid #eee;
+            padding-left: 15px;
+        }
+
+        .time-table p {
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        /* Ruby Text & Link Styles */
+        ruby {
+            font-size: inherit;
+        }
+
+        rt {
+            font-size: 0.6em;
+        }
+
+        .text-link-red {
+            color: #d9534f;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .text-link-red:hover {
+            text-decoration: underline;
+        }
+
+        /* Sidebar & Footer */
+        .widget {
+            margin-bottom: 40px;
+        }
+
+        .widget-title {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .news-list li {
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .news-date {
+            color: #999;
+            display: block;
+            font-size: 11px;
+        }
+
+        .badge-new {
+            background-color: #ffcc00;
+            color: #fff;
+            padding: 1px 4px;
+            font-size: 10px;
+            margin-right: 5px;
+        }
+
+        .cat-list li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #eee;
+            font-size: 13px;
+            color: #d9534f;
+        }
+
+        footer {
+            background-color: #222;
+            color: #888;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                border-left: none;
+                padding-left: 0;
+                border-top: 1px solid #eee;
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-bar"></div>
+            <div class="logo-text">
+                <h1>日本航空技術協会(JAEA)</h1>
+                <span>Specified Skilled Workers:Aviation Industry</span>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="home.html">ホーム</a></li>
+                <li>受入機関様へ</li>
+                <li>サポート情報</li>
+                <li><i class="fas fa-search"></i></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay">
+            <div class="hero-overlay-inner">
+                <h2>日本航空技術協会(JAEA)</h2>
+                <p>Specified Skilled Workers:Aviation Industry</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="page-header-section">
+        <div class="cat-label">未分類</div>
+        <div class="page-header-content">
+            <h2>開催日：2026/1/24(土)&25(日)</h2>
+            <p>申込期間：12/27~1/10</p>
+            <div class="page-meta">
+                <span><i class="fas fa-user"></i> adminexam</span>
+                <span><i class="far fa-clock"></i> 2025年12月11日</span>
+            </div>
+            <div style="margin-top:15px; font-size:11px; color:#aaa;">
+                <a href="index.html">Home</a> > 未分類 > 開催日：2026/1/24(土)&25(日)...
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <main class="main-content">
+
+            <h1 class="detail-title">特定技能評価試験<br>【空港グランドハンドリング】 Sri Lanka開催</h1>
+            <p class="detail-subtitle">Specified Skilled Worker's EXAM Aviation Industry:Airport ground handling FY2025
+                in Sri Lanka</p>
+
+            <div class="btn-grid">
+                <a href="#" class="black-btn">学習テキスト<span>Study Text</span></a>
+                <a href="#" class="black-btn">サンプル問題<span>Sample Questions</span></a>
+                <a href="#" class="black-btn">試験結果<span>Exam Results</span></a>
+                <a href="#" class="black-btn">雇用希望企業<span>Companies</span></a>
+            </div>
+
+            <div class="warning-section">
+                <p>注意：発熱しているかたは受験できません。<br>NOTE:Those who have a fever cannot take the exam.</p>
+                <br>
+                <div class="payment-icons">
+                    <div class="icon-circle"><i class="fas fa-money-bill-wave"></i>
+                        <div class="slash"></div>
+                    </div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Credit_card_font_awesome.svg"
+                        alt="Credit Card" style="height:40px;">
+                </div>
+                <p class="text-red">注意：筆記用具を持参してください。(HB,Bまたは2Bの鉛筆とカバーを外したプラスチック消しゴム)<br>NOTE:Please bring writing
+                    implements with you (HB,B or 2B pencil and Plastic eraser with cover removed)</p>
+                <br>
+                <p class="text-blue">注意：試験中、スマートフォンの使用は禁止です。<br>NOTE:The use of smartphones is prohibited during the
+                    exam.</p>
+                <br>
+                <p>※こちらの試験案内をご覧ください。<br>Please read our <a href="exam_guide.html"
+                        style="color:#d9534f; text-decoration:underline;">exam guide</a> here.</p>
+            </div>
+
+            <div class="exam-guide-box">
+                <div class="guide-header">
+                    試験案内<br><span style="font-size:14px; font-weight:normal;">EXAM GUIDE</span>
+                </div>
+
+                <p style="margin-bottom:15px;">以下の内容で試験をおこないます。 The test will be held with the following contents.</p>
+                <p style="margin-bottom:20px;">注意：日時はすべてスリランカ時間。<br>NOTE:The date and time are all Sri Lanka Standard
+                    Time(SLST).</p>
+
+                <!-- 1. Exam Date -->
+                <div class="info-block">
+                    <h4>■ 試験日 Examination Date</h4>
+                    <ul class="info-list">
+                        <li>2026年1月24日 (土曜日)　Colombo/Saturday, Jan. 24th, 2026: Colombo</li>
+                        <li>2026年1月25日 (日曜日)　Colombo/Sunday, Jan. 25th, 2026: Colombo</li>
+                    </ul>
+                </div>
+
+                <!-- 2. Exam Site -->
+                <div class="info-block">
+                    <h4>■ 試験会場 Examination Site</h4>
+                    <ul class="info-list">
+                        <li><strong>UNIVERSITY OF COLOMBO – Faculty of Graduate Studies</strong></li>
+                        <li>Faculty of Graduate Studies, 35/30 Prof Stanley Wijesundera Mawatha,Colombo 00700, Sri Lanka
+                            <a href="#" class="text-red">MAP</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3. Fixed Number -->
+                <div class="info-block">
+                    <h4>■ 定員 Fixed Number</h4>
+                    <ul class="info-list">
+                        <li>PART 1: 70名 (70 Persons)</li>
+                        <li>PART 2: 70名 (70 Persons)</li>
+                        <li>PART 3: 70名 (70 Persons)</li>
+                    </ul>
+                </div>
+
+                <!-- 4. Application Period -->
+                <div class="info-block">
+                    <h4>■ 受験申込期間 Examination Application Acceptance Period</h4>
+                    <ul class="info-list">
+                        <li>2025年12月27日（土曜日） 06:30～2026年1月10日（土曜日） 08:30<br>Sat. Dec. 27th 2025, 06:30～Sat. Jan. 10th
+                            2026, 08:30</li>
+                        <li class="text-red">注意：申込が定員に達した時点で受付を終了します。<br>NOTE : The application will be closed if the
+                            number of applicants reaches the fixed number.</li>
+                    </ul>
+                </div>
+
+                <!-- 5. Examination Fee -->
+                <div class="info-block">
+                    <h4>■ <ruby>受験手数料<rt>じゅけんてすうりょう</rt></ruby> Examination Fee</h4>
+                    <ul class="info-list">
+                        <li>4,000<ruby>円<rt>えん</rt></ruby>（JPY）（<ruby>消費税込<rt>しょうひぜいこ</rt></ruby>み） JPY4,000(Japanese
+                            yen) (Consumption tax included)</li>
+                        <li><ruby>注意<rt>ちゅうい</rt></ruby>：<ruby>今回<rt>こんかい</rt></ruby>、<ruby>国<rt>くに</rt>
+                                </ruby>からの<ruby>助成<rt>じょせい</rt></ruby>はありません。 NOTE:NO government subsidy is available
+                            this time.</li>
+                    </ul>
+                </div>
+
+                <!-- 6. Payment of Exam Fee (DESIGN FIXED HERE) -->
+                <div class="info-block">
+                    <h4>■ <ruby>受験料<rt>じゅけんりょう</rt></ruby>の<ruby>支払<rt>しはら</rt></ruby>い Payment of exam fee</h4>
+                    <ul class="info-list">
+                        <!-- Line 1: Purchase Ticket -->
+                    <!-- මෙය examdetails.html එකේ වෙනස් විය යුතු කොටසයි -->
+                    <li>
+                        チケットの<ruby>購入<rt>こうにゅう</rt></ruby>はこちらから Click
+                        <a href="exam_registration.html" class="text-link-red">here</a>
+                        to purchase exam tickets.
+                    </li>
+
+                        <!-- Line 2: Stores Link -->
+                        <li>
+                            <ruby>支払方法<rt>しはらいほうほう</rt></ruby>については、
+                            <a href="how_to_pay.html" class="text-link-red">
+                                「 STORES (<ruby>受験料<rt>じゅけんりょう</rt></ruby>の<ruby>納付方法<rt>のうふほうほう</rt></ruby>) 」
+                            </a>
+                            を<ruby>見<rt>み</rt></ruby>てください。
+
+                            <!-- English Text Below -->
+                            <div style="margin-top: 5px; color: #555;">
+                                For the payment method and the due date of payment, please refer to the How to Apply for
+                                the Exam.<br>
+                                Please purchase with credit card or paypal.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 7. Admission Ticket Delivery -->
+                <div class="info-block">
+                    <h4>■ <ruby>受験票<rt>じゅけんひょう</rt></ruby>の<ruby>送付<rt>そうふ</rt></ruby> Examination Admission Ticket
+                        Delivery</h4>
+                    <p style="margin-left:20px;">
+                        <ruby>受験料<rt>じゅけんりょう</rt></ruby>の<ruby>納付<rt>のうふ</rt></ruby>を <ruby>確認<rt>かくにん</rt>
+                            </ruby>した<ruby>後<rt>のち</rt></ruby>、2026<ruby>年<rt>ねん</rt></ruby>1<ruby>月<rt>がつ</rt>
+                            </ruby>17<ruby>日<rt>にち</rt></ruby>（<ruby>土曜日<rt>どようび</rt></ruby>）<ruby>以降<rt>いこう</rt>
+                            </ruby>、<ruby>受験申込時<rt>じゅけんもうしこみじ</rt></ruby>に <ruby>登録<rt>とうろく</rt></ruby>された
+                        メールアドレス<ruby>宛<rt>あて</rt></ruby>に <ruby>電子<rt>でんし</rt></ruby>メールにて <ruby>送付<rt>そうふ</rt>
+                            </ruby>します。<br>
+                        <br>
+                        Once the examination fee payment is confirmed, an examination admission ticket will be sent to
+                        the registered e-mail address by the e-mail, on and after Saturday, Jan. 17th, 2026.
+                    </p>
+                </div>
+
+                <!-- 8. Result Announcement -->
+                <div class="info-block" style="border-bottom:none;">
+                    <h4>■ <ruby>試験結果発表<rt>しけんけっかはっぴょう</rt></ruby> Announcement of the Examination Results</h4>
+                    <p style="margin-left:20px;">
+                        2026<ruby>年<rt>ねん</rt></ruby>2<ruby>月<rt>がつ</rt></ruby>14<ruby>日<rt>にち</rt></ruby>（<ruby>土曜日<rt>
+                                どようび</rt></ruby>）<ruby>以降<rt>いこう</rt></ruby>、<ruby>受験申込時<rt>じゅけんもうしこみじ</rt></ruby>に
+                        <ruby>登録<rt>とうろく</rt></ruby>された メールアドレス<ruby>宛<rt>あて</rt></ruby>に <ruby>電子<rt>でんし</rt>
+                            </ruby>メールにて <ruby>送付<rt>そうふ</rt></ruby>します。<br>
+                        <br>
+                        On and after Saturday,February 14th,2026, an examination results will be sent to the registered
+                        e-mail address by the e-mail.
+                    </p>
+                </div>
+
+            </div>
+
+        </main>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h3 class="widget-title">お知らせ</h3>
+                <ul class="news-list">
+                    <li><span class="news-date">15 Dec 2025</span><a href="#"><span class="badge-new">NEW</span>
+                            【令和7年11-12月実施】</a></li>
+                    <li><span class="news-date">15 Dec 2025</span><a href="#">（国内）】『空港グランドハンドリング』1号試験結果について</a></li>
+                    <li><span class="news-date">12 Dec 2025</span><a href="#"><span class="badge-new">NEW</span>
+                            特定技能２号評価試験において...</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h3 class="widget-title">カテゴリー</h3>
+                <ul class="cat-list">
+                    <li>グランドハンドリング <span>(32)</span></li>
+                    <li>Indonesia <span>(3)</span></li>
+                    <li>Sri Lanka <span>(3)</span></li>
+                    <li>Tokyo <span>(15)</span></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div style="margin-bottom:20px;"><i class="far fa-envelope"
+                style="font-size:24px; border:1px solid #555; padding:10px; border-radius:5px;"></i><br><br>Contact Us
+        </div>
+        <p>&copy;2022 untitled | Powered by Anima & WordPress.</p>
+    </footer>
+
+</body>
+
+</html>

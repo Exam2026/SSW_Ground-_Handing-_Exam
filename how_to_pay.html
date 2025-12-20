@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to pay the examination fee - JAEA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- General Reset --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+            border: 1px solid #ddd;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-bar {
+            width: 5px;
+            height: 40px;
+            background-color: #00a54f;
+            margin-right: 15px;
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            color: #d9534f;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .logo-text span {
+            font-size: 12px;
+            color: #999;
+            display: block;
+        }
+
+        .nav-menu ul {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .nav-menu li:hover {
+            color: #d9534f;
+            cursor: pointer;
+        }
+
+        /* --- Top Banner (Grey Box) --- */
+        .page-title-section {
+            background-color: #555;
+            /* Dark Grey */
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-title-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .green-decoration {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 60px;
+            background-color: #00a54f;
+        }
+
+        .page-title-section h2 {
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumbs {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .breadcrumbs i {
+            margin: 0 5px;
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            gap: 40px;
+        }
+
+        .main-content {
+            flex: 3;
+        }
+
+        .sidebar {
+            flex: 1;
+            padding-left: 20px;
+            border-left: 1px solid #f0f0f0;
+        }
+
+        /* --- Content Styling --- */
+        h3.section-header {
+            font-size: 22px;
+            color: #555;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            margin-top: 50px;
+            font-weight: normal;
+        }
+
+        /* First header needs less margin-top */
+        h3.section-header.first {
+            margin-top: 0;
+        }
+
+        .stores-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stores-logo i {
+            color: #2ebcba;
+        }
+
+        .step-text {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .ruby-text {
+            font-size: 14px;
+            color: #444;
+        }
+
+        ruby {
+            font-size: inherit;
+        }
+
+        rt {
+            font-size: 0.6em;
+        }
+
+        .red-link {
+            color: #d9534f;
+            font-weight: bold;
+        }
+
+        .red-link:hover {
+            text-decoration: underline;
+        }
+
+        .center-text {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .text-red-bold {
+            color: red;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .text-small-red {
+            color: red;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Form Image Styles (Placeholder Look) */
+        .screenshot-placeholder {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ccc;
+            margin: 20px 0;
+        }
+
+        hr.divider {
+            border: 0;
+            border-top: 1px solid #eee;
+            margin: 40px 0;
+        }
+
+        /* --- Sidebar & Footer --- */
+        .widget {
+            margin-bottom: 40px;
+        }
+
+        .widget-title {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .news-list li {
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .news-date {
+            color: #999;
+            display: block;
+            font-size: 11px;
+        }
+
+        .badge-new {
+            background-color: #ffcc00;
+            color: #fff;
+            padding: 1px 4px;
+            font-size: 10px;
+            margin-right: 5px;
+        }
+
+        .cat-list li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #eee;
+            font-size: 13px;
+            color: #d9534f;
+        }
+
+        footer {
+            background-color: #222;
+            color: #888;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                border-left: none;
+                padding-left: 0;
+                border-top: 1px solid #eee;
+                padding-top: 20px;
+            }
+
+            .green-decoration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-bar"></div>
+            <div class="logo-text">
+                <h1>日本航空技術協会(JAEA)</h1>
+                <span>Specified Skilled Workers:Aviation Industry</span>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="home.html">ホーム</a></li>
+                <li>受入機関様へ</li>
+                <li>サポート情報</li>
+                <li><i class="fas fa-search"></i></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Grey Page Title Box -->
+    <div class="page-title-section">
+        <div class="page-title-inner">
+            <div class="green-decoration"></div>
+            <h2>How to pay the examination fee</h2>
+            <div class="breadcrumbs">
+                <i class="fas fa-home"></i> > How to pay the examination fee
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <main class="main-content">
+
+            <h3 class="section-header first">How to pay the examination fee</h3>
+
+            <div class="stores-logo">
+                <i class="fas fa-store"></i> STORES
+            </div>
+
+            <ul style="list-style: disc; margin-left: 20px; margin-bottom: 30px;">
+                <li class="step-text">
+                    チケットの<ruby>購入<rt>こうにゅう</rt></ruby>は<span class="red-link">こちら</span>から Click <a href="exam_registration.html"
+                        class="red-link">here</a> to purchase exam tickets.
+                </li>
+            </ul>
+
+            <!-- === Step 1 Select Item === -->
+            <div class="center-text">
+                <p class="ruby-text">
+                    <ruby>注文<rt>ちゅうもん</rt></ruby>アイテムを<ruby>選択<rt>せんたく</rt></ruby>してください。<br>
+                    Please Select the Order Item
+                </p>
+            </div>
+            <img src="img/1.png"
+                alt="JAEA Stores Page">
+
+            <!-- === Step 2 Add to Cart === -->
+            <div class="center-text">
+                <p class="ruby-text">
+                    クリック！- そしてショッピングカートに入れます。<br>
+                    So - click! - you put it into your shopping cart.
+                </p>
+            </div>
+            <img src="img/2.png"
+                alt="Add to Cart Page">
+
+            <div class="center-text">
+                <p class="text-small-red">※ <ruby>日時<rt>にちじ</rt></ruby>、<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>確認<rt>かくにん
+                        </rt></ruby>してください。</p>
+                <p class="text-red-bold">"Please check date, time and location.</p>
+                <p class="text-small-red">※ <ruby>購入<rt>こうにゅう</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に、カートの<ruby>中身<rt>
+                            なかみ</rt></ruby>が<ruby>空<rt>から</rt></ruby>になっていることを<ruby>確認<rt>かくにん</rt></ruby>してください。</p>
+                <p class="text-red-bold">"Please make sure your cart is empty before purchasing</p>
+            </div>
+
+            <hr class="divider">
+
+            <!-- === Step 3 Guest Checkout === -->
+            <div class="center-text">
+                <p class="ruby-text">
+                    「ゲストとして<ruby>購入<rt>こうにゅう</rt></ruby>する」を<ruby>選択<rt>せんたく</rt></ruby>する。<br>
+                    Please Select the [Purchase as a guest]
+                </p>
+            </div>
+            <img src="img/3.png"
+                alt="Guest Checkout">
+
+            <!-- === Shipping Address === -->
+            <h3 class="section-header">Shipping Address</h3>
+
+            <div style="margin-bottom: 20px;">
+                <p class="ruby-text">
+                    ※ 「<ruby>購入代行<rt>こうにゅうだいこう</rt></ruby>」は<span class="red-link">こちら</span> 「PURCHASE REPRESENTATIVE」
+                    CLICK <a href="#" class="red-link">HERE</a>
+                </p>
+                <p class="ruby-text" style="margin-top: 10px; font-size: 12px;">
+                    フォームに<ruby>必要事項<rt>ひつようじこう</rt></ruby>を<ruby>入力後<rt>にゅうりょくご</rt></ruby>、「<ruby>支払方法<rt>しはらいほうほう</rt>
+                        </ruby>」ボタンを<ruby>押<rt>お</rt></ruby>してください。<br>
+                    Enter your personal information required, then press [Select a payment method] button, please.
+                </p>
+            </div>
+            <img src="img/4.png"
+                alt="Billing Address Form">
+
+            <!-- === NEW SECTION: Payment Methods === -->
+            <h3 class="section-header">Payment Methods</h3>
+
+            <div class="center-text">
+                <p class="ruby-text">
+                    <ruby>支払方法<rt>しはらいほうほう</rt></ruby>としてクレジット カードまたは PayPal を<ruby>選択<rt>せんたく</rt></ruby>します。<br>
+                    Select Credit Card or PayPal as a payment method.
+                </p>
+            </div>
+            <!-- Image: Payment Selection -->
+            <img src="img/5.png"
+                alt="Payment Selection">
+
+            <div class="center-text">
+                <p class="text-small-red">※paypalの<ruby>ご利用<rt>りよう</rt></ruby>をお<ruby>勧<rt>すす</rt></ruby>めします。</p>
+                <p class="text-red-bold">"We recommend using a paypal.</p>
+            </div>
+
+            <hr class="divider">
+
+            <div class="center-text">
+                <p class="ruby-text">
+                    クレジット カードで<ruby>支払<rt>しはら</rt></ruby>うことを<ruby>選択<rt>せんたく</rt></ruby>した<ruby>場合<rt>ばあい</rt>
+                        </ruby>、<ruby>必要<rt>ひつよう</rt></ruby>なクレジット カードの<ruby>詳細<rt>しょうさい</rt></ruby>を <ruby>入力<rt>にゅうりょく
+                        </rt></ruby>します。<br>
+                    If you choose to pay by credit card, input your credit card details required.
+                </p>
+                <p class="text-small-red" style="margin-top: 10px;">
+                    ※PAYPALはSTORESの<ruby>手続<rt>てつづ</rt></ruby>き<ruby>終了後<rt>しゅうりょうご</rt></ruby>ログイン<ruby>画面<rt>がめん</rt>
+                        </ruby>が<ruby>表示<rt>ひょうじ</rt></ruby>されます。
+                </p>
+                <p class="text-red-bold">"PAYPAL will display the login screen after the STORES procedure is completed.
+                </p>
+            </div>
+            <!-- Image: CC Input -->
+            <img src="img/6.png" alt="CC Input">
+
+
+            <!-- === NEW SECTION: Confirm === -->
+            <h3 class="section-header">Confirm</h3>
+
+            <div class="center-text">
+                <p class="ruby-text">
+                    <ruby>入力内容<rt>にゅうりょくないよう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>してください。<br>
+                    Please check the input contents.
+                </p>
+                <p class="text-small-red">※<ruby>修正<rt>しゅうせい</rt></ruby>は「Edit」ボタンを<ruby>使<rt>つか</rt></ruby>ってください。</p>
+                <p class="text-red-bold">"Use [Edit] button for corrections.</p>
+            </div>
+
+            <!-- Image: Long Confirmation Page -->
+            <img src="img/7.png"
+                alt="Confirmation Page">
+
+            <div class="center-text" style="margin-top: 20px;">
+                <p class="text-small-red">
+                    ※チェックマークをクリックして<ruby>確定<rt>かくてい</rt></ruby>します。
+                </p>
+                <p class="text-red-bold">"Click the check mark to confirm.</p>
+            </div>
+
+
+            <!-- === NEW SECTION: Complete === -->
+            <h3 class="section-header">Complete</h3>
+
+            <div class="center-text">
+                <p class="text-small-red">
+                    ※order numberを<ruby>忘<rt>わす</rt></ruby>れないようにしてください。
+                </p>
+                <p class="text-red-bold">"Be sure to remember the order number.</p>
+            </div>
+
+            <!-- Image: Complete Page -->
+            <img src="img/8.png"
+                alt="Complete Page">
+
+<div class="signup-circle">
+    <!-- Methana click karahamath hi.html ekata yanna onenam meka danna: -->
+    <button class="signup-btn" onclick="location.href='exam_registration.html'">Back to registration</button>
+</div>
+        </main>
+        
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="widget">
+                <h3 class="widget-title">お知らせ</h3>
+                <ul class="news-list">
+                    <li><span class="news-date">15 Dec 2025</span><a href="#"><span class="badge-new">NEW</span>
+                            【令和7年11-12月実施】</a></li>
+                    <li><span class="news-date">15 Dec 2025</span><a href="#">（国内）】『空港グランドハンドリング』1号試験結果について</a></li>
+                    <li><span class="news-date">15 Dec 2025</span><a href="#"><span class="badge-new">NEW</span>
+                            【令和7年11月実施】</a></li>
+                    <li><span class="news-date">12 Dec 2025</span><a href="#"><span class="badge-new">NEW</span>
+                            特定技能２号評価試験において不合格となった...</a></li>
+                    <li><span class="news-date">9 Nov 2025</span><a href="#"><span class="badge-new">NEW</span>
+                            【令和7年10月実施（フィリピン）】</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h3 class="widget-title">カテゴリー</h3>
+                <ul class="cat-list">
+                    <li>グランドハンドリング <span>(32)</span></li>
+                    <li>Indonesia <span>(3)</span></li>
+                    <li>Nepal <span>(3)</span></li>
+                    <li>Philippine <span>(7)</span></li>
+                    <li>Sri Lanka <span>(3)</span></li>
+                    <li>名古屋 <span>(2)</span></li>
+                    <li>大阪 <span>(12)</span></li>
+                    <li>東京 <span>(15)</span></li>
+                    <li>福岡 <span>(7)</span></li>
+                    <li>未分類 <span>(4)</span></li>
+                    <li>航空機整備 <span>(6)</span></li>
+                    <li>Mongolia <span>(4)</span></li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div style="margin-bottom:20px;">
+            <i class="far fa-envelope"
+                style="font-size:24px; border:1px solid #555; padding:10px; border-radius:5px;"></i>
+            <br><br>Contact Us
+        </div>
+        <p>&copy;2022 untitled | Powered by Anima & WordPress.</p>
+    </footer>
+
+</body>
+
+</html>

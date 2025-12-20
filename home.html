@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock - Embassy of Japan in Sri Lanka</title>
+    <style>
+        body {
+            font-family: Verdana, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #000;
+            font-size: 16px; /* Default medium */
+        }
+        header {
+            background-color: #d0e8ff;
+            background-image: url('https://www.shutterstock.com/image-vector/world-map-square-dot-blue-260nw-2253956159.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            opacity: 0.98;
+        }
+        .skip {
+            position: absolute;
+            top: 10px;
+            right: 200px;
+            font-size: 14px;
+            color: #000;
+            text-decoration: none;
+        }
+        .language-select {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px;
+        }
+        .red-circle {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: #bc002d;
+            border-radius: 50%;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        .embassy-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00008b;
+            vertical-align: middle;
+        }
+        .japanese-title {
+            font-size: 20px;
+            color: #00008b;
+            margin-top: 5px;
+        }
+        .search-bar {
+            margin-top: 20px;
+        }
+        .search-bar span {
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        .search-bar input {
+            padding: 5px;
+            width: 300px;
+        }
+        .search-bar button {
+            padding: 5px 10px;
+        }
+        .font-size button {
+            margin: 0 5px;
+            padding: 5px 10px;
+            background: #ddd;
+            border: 1px solid #999;
+            cursor: pointer;
+        }
+        nav {
+            background-color: #000080;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .main-content {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .breadcrumb {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .title {
+            background-color: #4169e1;
+            color: white;
+            padding: 15px;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .date {
+            text-align: right;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .content p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .links a {
+            color: blue;
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #f0f0f0;
+            font-size: 12px;
+            color: #555;
+        }
+        /* Font size classes */
+        .small { font-size: 14px !important; }
+        .medium { font-size: 16px !important; }
+        .large { font-size: 18px !important; }
+    </style>
+</head>
+<body class="medium">
+
+    <header>
+        <a href="#main" class="skip">Skip to main content</a>
+        <select class="language-select" id="langSelect">
+            <option value="en">English</option>
+            <option value="ja">Japanese</option>
+            <option value="si">Sinhala</option>
+            <option value="ta" selected>Tamil</option> <!-- Demo: Tamil selected like screenshot -->
+        </select>
+
+        <div>
+            <span class="red-circle"></span>
+            <span class="embassy-title">Embassy of Japan in Sri Lanka</span>
+        </div>
+        <div class="japanese-title">在スリランカ日本国大使館</div>
+
+        <div class="search-bar">
+            <span>ENHANCED BY Google</span>
+            <input type="text" id="searchInput" placeholder="Search">
+            <button onclick="performSearch()">Search</button>
+            <span class="font-size">Font Size
+                <button onclick="setFont('small')">S</button>
+                <button onclick="setFont('medium')">M</button>
+                <button onclick="setFont('large')">L</button>
+            </span>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#">HOME</a> |
+        <a href="#">Our Embassy</a> |
+        <a href="#">Bilateral Relations</a> |
+        <a href="#">Work & Study in Japan</a> |
+        <a href="#">Economy & Development Cooperation</a> |
+        <a href="#">Visa & Consular</a> |
+        <a href="#">Press Releases</a> |
+        <a href="#">Culture</a> |
+        <a href="#">Foreign Policy News</a>
+    </nav>
+
+    <div class="main-content" id="main">
+        <p class="breadcrumb">Top > A New Gateway to Working in Japan The Airport Ground Handling Field Skills Test for the Specified Skilled Workers will be conducted in March 2024</p>
+
+        <h2 class="title">A New Gateway to Working in Japan The Airport Ground Handling Field Skills Test for the Specified Skilled Workers will be conducted in March 2024</h2>
+
+        <p class="date">2023/12/8</p>
+
+        <div class="content" id="pageContent">
+            <!-- English -->
+            <div id="en-text">
+                <p>The Embassy of Japan is pleased to announce that a new skills test in the field of Airport Ground Handling will be newly introduced in March 2024 in Sri Lanka for working in Japan as specified skilled workers.</p>
+                <p>Together with the skills tests in Nursing Care, Food Service and Agriculture in place since last year as well as Construction which has been recently added, skills tests in five fields will be available in Sri Lanka.</p>
+                <p>The Embassy of Japan sincerely hopes that many talented Sri Lankans will take advantage of this new opportunity to work in Japan and master skills that will contribute not only to Japan’s aviation sector but also to the future development of Sri Lanka. The Embassy of Japan will continue to provide the necessary support and cooperation for Sri Lanka’s development, further deepening our long-standing friendship with Sri Lanka.</p>
+                <p>The information on its registration will be updated in January 2024 on the website of Japan Aeronautical Engineers’ Association, which conducts this test.</p>
+                <p class="links">
+                    <a href="examjapan.html" target="_blank">https://exam.jaea.or.jp/</a><br><br>
+                    Please see the textbook and sample questions of Written and Practical test.<br>
+                    <a href="fulldetails.html" target="_blank">https://exam.jaea.or.jp/?page_id=356#section1</a>
+                </p>
+            </div>
+
+            <!-- Japanese (demo) -->
+            <div id="ja-text" style="display:none;">
+                <p>日本大使館は、指定技能労働者として日本で働くための空港地上ハンドリング分野の新しい技能試験が2024年3月にスリランカで新たに導入されることを発表できることを嬉しく思います。</p>
+                <p>（以下、英語版と同様の内容を日本語で）</p>
+                <!-- Real translation danna one nam add karanna -->
+            </div>
+
+            <!-- Sinhala -->
+            <div id="si-text" style="display:none;">
+                <p>ජපානයේ දූත මණ්ඩලය සතුටින් නිවේදනය කරන්නේ, විශේෂිත කුසලතා සහිත කම්කරුවන් ලෙස ජපානයේ වැඩ කිරීම සඳහා ගුවන් තොටුපළ භූමි කළමනාකරණ ක්ෂේත්‍රයේ නව කුසලතා පරීක්ෂණයක් 2024 මාර්තු මාසයේදී ශ්‍රී ලංකාවේ නවකයෙකු ලෙස හඳුන්වා දීමයි.</p>
+                <p>පසුගිය වසරේ සිට ක්‍රියාත්මක වන හෙද කැඳවීම, ආහාර සේවා සහ කෘෂිකර්ම ක්ෂේත්‍රවල කුසලතා පරීක්ෂණ සමඟ මෑතකදී එකතු කරන ලද ඉදිකිරීම් සමඟ, ශ්‍රී ලංකාවේ ක්ෂේත්‍ර පහක කුසලතා පරීක්ෂණ ලබා ගත හැකිය.</p>
+                <p>බොහෝ දක්ෂ ශ්‍රී ලාංකිකයන් මෙම නව අවස්ථාවෙන් ප්‍රයෝජන ගෙන ජපානයේ වැඩ කිරීමට සහ ජපානයේ ගුවන් සේවා ක්ෂේත්‍රයට පමණක් නොව ශ්‍රී ලංකාවේ අනාගත සංවර්ධනයට ද දායක වන කුසලතා අධ්‍යයනය කරනු ඇතැයි ජපාන දූත මණ්ඩලය අවංකවම බලාපොරොත්තු වේ.</p>
+                <p>එහි ලියාපදිංචි වීම පිළිබඳ තොරතුරු 2024 ජනවාරි මාසයේදී මෙම පරීක්ෂණය සිදු කරන ජපාන ගුවන් ඉංජිනේරු සංගම් වෙබ් අඩවියේ යාවත්කාලීන කෙරේ.</p>
+            </div>
+
+            <!-- Tamil -->
+            <div id="ta-text">
+                <p>ஜப்பான் தூதரகம் மகிழ்ச்சியுடன் அறிவிக்கிறது, விமான நிலைய தரை கையாளுதல் துறையில் புதிய திறன் சோதனை 2024 மார்ச் மாதத்தில் இலங்கையில் புதிதாக அறிமுகப்படுத்தப்படும், ஜப்பானில் குறிப்பிட்ட திறன் பெற்ற தொழிலாளர்களாக பணியாற்றுவதற்காக.</p>
+                <p>கடந்த ஆண்டு முதல் நடைமுறையில் உள்ள செவிலியர் பராமரிப்பு, உணவு சேவை மற்றும் விவசாயம் ஆகிய துறைகளில் திறன் சோதனைகளுடன் சமீபத்தில் சேர்க்கப்பட்ட கட்டுமானத்துடன், இலங்கையில் ஐந்து துறைகளில் திறன் சோதனைகள் கிடைக்கும்.</p>
+                <p>பல திறமையான இலங்கையர்கள் இந்த புதிய வாய்ப்பை பயன்படுத்தி ஜப்பானில் பணியாற்றி, ஜப்பானின் விமானத்துறைக்கு மட்டுமல்லாமல் இலங்கையின் எதிர்கால வளர்ச்சிக்கும் பங்களிக்கும் திறன்களை கற்றுக்கொள்ள வேண்டும் என ஜப்பான் தூதரகம் உண்மையாக நம்புகிறது.</p>
+                <p>பதிவு தொடர்பான தகவல்கள் 2024 ஜனவரியில் இந்த சோதனையை நடத்தும் ஜப்பான் விமான பொறியியல் சங்கத்தின் இணையதளத்தில் புதுப்பிக்கப்படும்.</p>
+                <p class="links">
+                    <a href="examjapan.html" target="_blank">https://exam.jaea.or.jp/</a><br><br>
+                    எழுத்து மற்றும் நடைமுறை சோதனையின் பாடப்புத்தகம் மற்றும் மாதிரி வினாக்களை பார்க்கவும்.<br>
+                    <a href="fulldetails.html" target="_blank">https://exam.jaea.or.jp/?page_id=356#section1</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Mock Dummy Site for Practice Only © 2025 | This is not the official site</p>
+    </footer>
+
+    <script>
+        // Language switch
+        document.getElementById('langSelect').addEventListener('change', function() {
+            const lang = this.value;
+            document.querySelectorAll('#pageContent > div').forEach(div => div.style.display = 'none');
+            document.getElementById(lang + '-text').style.display = 'block';
+        });
+
+        // Initial load - set selected language
+        window.onload = function() {
+            const lang = document.getElementById('langSelect').value;
+            document.querySelectorAll('#pageContent > div').forEach(div => div.style.display = 'none');
+            document.getElementById(lang + '-text').style.display = 'block';
+        };
+
+        // Font size change
+        function setFont(size) {
+            document.body.classList.remove('small', 'medium', 'large');
+            document.body.classList.add(size);
+        }
+
+        // Search demo
+        function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query) {
+                alert('Searching for: "' + query + '" (Demo)');
+            } else {
+                alert('Please enter a search term');
+            }
+        }
+    </script>
+
+</body>
+</html>

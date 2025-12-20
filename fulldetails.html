@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Ground Handling Support Info</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- General Reset --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- 1. Top White Bar (Navigation) --- */
+        .top-nav-bar {
+            background-color: #fff;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .site-branding {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-jp {
+            color: #d9534f;
+            /* Reddish/Brown color from image */
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .brand-en {
+            color: #999;
+            font-size: 13px;
+            font-weight: 300;
+        }
+
+        .main-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .main-menu a:hover {
+            color: #d9534f;
+        }
+
+        .search-icon {
+            color: #555;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* --- 2. Hero Banner Section --- */
+        .hero-section {
+            /* Placeholder Image - ඔබට අවශ්‍ය පින්තූරය මෙතනට දමන්න */
+            background-image: url('https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 450px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            /* Align content to bottom */
+            align-items: center;
+        }
+
+        /* Dark Overlay Box for Title */
+        .hero-title-box {
+            background-color: rgba(0, 0, 0, 0.65);
+            /* Semi-transparent black */
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px 50px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            /* Attach to bottom or leave space */
+            border-radius: 5px 5px 0 0;
+            /* Rounded top corners slightly */
+            margin-bottom: 40px;
+            /* Push up slightly from very bottom */
+        }
+
+        .hero-green-stripe {
+            width: 6px;
+            height: 50px;
+            background-color: #00a651;
+            margin-right: 25px;
+            flex-shrink: 0;
+        }
+
+        .hero-title-text {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Breadcrumbs inside Hero (Bottom) */
+        .hero-breadcrumbs {
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 20px;
+            margin-bottom: 10px;
+            color: #eee;
+            font-size: 12px;
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hero-breadcrumbs a {
+            color: #eee;
+        }
+
+        .hero-breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Main Layout (Content) --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* --- Left Column Styles --- */
+        .section-title-wrap {
+            border-left: 5px solid #00a651;
+            padding-left: 15px;
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+
+        .jp-title {
+            font-size: 24px;
+            font-weight: 700;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .en-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .intro-text {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        /* Yellow Interactive Boxes */
+        .yellow-box {
+            background-color: #fdf5e6;
+            border-left: 8px solid #f4b400;
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .yellow-box:hover {
+            background-color: #fcefd0;
+            transform: translateX(5px);
+        }
+
+        .box-jp {
+            font-size: 20px;
+            color: #444;
+            margin-bottom: 5px;
+            font-family: "serif";
+        }
+
+        .box-en {
+            font-size: 16px;
+            font-weight: 700;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        /* --- Sidebar Styles --- */
+        .sidebar-title {
+            font-size: 20px;
+            color: #555;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .news-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .news-item {
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .date {
+            color: #888;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .new-badge {
+            background-color: #f4b400;
+            color: #fff;
+            padding: 2px 6px;
+            font-size: 10px;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .news-link {
+            color: #d9534f;
+            line-height: 1.5;
+        }
+
+        .news-link:hover {
+            text-decoration: underline;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            color: #d9534f;
+        }
+
+        .cat-count {
+            color: #888;
+            font-size: 12px;
+        }
+
+        /* --- Footer --- */
+        .site-footer {
+            background-color: #222;
+            color: #888;
+            padding: 40px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .contact-us {
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .copyright {
+            font-size: 12px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .main-menu {
+                gap: 15px;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .hero-title-text {
+                font-size: 22px;
+            }
+
+            .hero-section {
+                height: 350px;
+            }
+
+            .hero-title-box {
+                margin-bottom: 60px;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. Top White Header Bar -->
+    <header class="top-nav-bar">
+        <div class="nav-container">
+            <!-- Logo / Branding -->
+            <div class="site-branding">
+                <span class="brand-jp">日本航空技術協会(JAEA)</span>
+                <span class="brand-en">Specified Skilled Workers:Aviation Industry</span>
+            </div>
+
+            <!-- Right Menu -->
+            <nav class="main-menu">
+                <a href="home.html">ホーム</a> <!-- Home -->
+                <a href="#">受入機関様へ</a> <!-- To Host Organizations -->
+                <a href="#">サポート情報</a> <!-- Support Info -->
+                <a href="#" class="search-icon"><i class="fas fa-search"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Hero Image Banner Section -->
+    <div class="hero-section">
+        <!-- Dark Overlay Box with Green Line -->
+        <div class="hero-title-box">
+            <div class="hero-green-stripe"></div>
+            <h1 class="hero-title-text">空港グランドハンドリング サポート情報</h1>
+        </div>
+
+        <!-- Breadcrumbs (Bottom of Image) -->
+        <div class="hero-breadcrumbs">
+            <a href="index.html"><i class="fas fa-home"></i></a>
+            &nbsp; > &nbsp; サポート情報 &nbsp; > &nbsp; 空港グランドハンドリング サポート情報
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="container">
+        <!-- Main Content (Left) -->
+        <main>
+            <!-- SECTION 1 -->
+            <div class="section-title-wrap" style="margin-top: 0;">
+                <span class="jp-title">特定技能評価試験学習用テキスト</span>
+                <span class="en-title">Study Guides for the Specified Skills Examination</span>
+            </div>
+
+            <p class="intro-text">
+                日本国内で空港グランドハンドリング業務を行うために最低限必要な知識・技能を学習するために学習用テキストを作成しました。<br>
+                The study guides for the Specified Skills Examination are prepared in three subjects in order to learn
+                about minimum knowledge and skills for the airport ground service tasks in Japan.
+            </p>
+
+            <p class="intro-text">
+                特定技能1号評価試験（筆記試験、実技試験）の試験問題も、このテキストの範囲から出題されますので、活用してください。<br>
+                The questions for the SSW (i) exam will be based on this study guide, so please make good use of it.
+            </p>
+
+            <!-- CLICKABLE BOX 1 -->
+            <div class="yellow-box" onclick="goToPage(1)">
+                <div class="box-jp">安全・品質　/1号試験用</div>
+                <div class="box-en">SAFETY AND QUALITY(I)</div>
+            </div>
+
+            <!-- CLICKABLE BOX 2 -->
+            <div class="yellow-box" onclick="goToPage(2)">
+                <div class="box-jp">空港グランドハンドリング　/1号試験用</div>
+                <div class="box-en">AIRPORT GROUND HANDLING(I)</div>
+            </div>
+
+            <p class="intro-text" style="margin-top: 30px;">
+                日本国内で空港グランドハンドリング業務の社内資格を有する指導者やチームリーダーとして必要な知識・技能をまとめた学習用テキストを作成しました。<br>
+                We have created a study text that summarizes the knowledge and skills necessary for instructors and team
+                leaders with in-house qualifications in airport ground handling operations in Japan.
+            </p>
+
+            <!-- CLICKABLE BOX 3 -->
+            <div class="yellow-box" onclick="goToPage(3)">
+                <div class="box-jp">特定技能2号評価試験テキスト/グランドハンドリング</div>
+                <div class="box-en">SSW (II) EXAM TEXT /AIRPORT GROUND HANDLING</div>
+            </div>
+
+
+            <!-- SECTION 2 -->
+            <div class="section-title-wrap">
+                <span class="jp-title">サンプル問題(i)</span>
+                <span class="en-title">Sample Questions(i)</span>
+            </div>
+
+            <!-- CLICKABLE BOX 4 -->
+            <div class="yellow-box" onclick="goToPage(4)">
+                <div class="box-jp">サンプル問題(i)</div>
+                <div class="box-en">SAMPLE QUESTIONS(I)</div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="section-title-wrap">
+                <span class="jp-title">過去の試験結果</span>
+                <span class="en-title">Results from the past exam</span>
+            </div>
+
+            <!-- CLICKABLE BOX 5 -->
+            <div class="yellow-box" onclick="goToPage(5)">
+                <div class="box-jp">過去の試験結果</div>
+                <div class="box-en">RESULTS FROM THE PAST EXAM</div>
+            </div>
+
+            <div style="margin-top: 30px; font-size: 14px; color: #d9534f;">
+                日本航空技術協会(JAEA)<br>
+                <span style="color: #999; font-size: 12px;">Specified Skilled Workers Aviation Industry</span>
+            </div>
+
+        </main>
+
+        <!-- Sidebar (Right) -->
+        <aside>
+            <h3 class="sidebar-title">お知らせ</h3>
+            <ul class="news-list">
+                <li class="news-item">
+                    <span class="date">15 Dec 2025</span>
+                    <span class="new-badge">NEW</span>
+                    <a href="#" class="news-link">【令和7年11-12月実施（国内）】『空港グランドハンドリング』1号試験結果について</a>
+                </li>
+                <li class="news-item">
+                    <span class="date">15 Dec 2025</span>
+                    <span class="new-badge">NEW</span>
+                    <a href="#" class="news-link">【令和7年11月実施（国内）】『空港グランドハンドリング』2号試験結果について</a>
+                </li>
+                <li class="news-item">
+                    <span class="date">12 Dec 2025</span>
+                    <span class="new-badge">NEW</span>
+                    <a href="#" class="news-link">特定技能２号評価試験において不合格となった１号特定技能外国人に関する措置について</a>
+                </li>
+                <li class="news-item">
+                    <span class="date">9 Nov 2025</span>
+                    <span class="new-badge">NEW</span>
+                    <a href="#" class="news-link">【令和7年10月実施（フィリピン）】『空港グランドハンドリング』1号試験結果について</a>
+                </li>
+                <li class="news-item">
+                    <span class="date">13 Oct 2025</span>
+                    <span class="new-badge">NEW</span>
+                    <a href="#" class="news-link">【令和7年9月実施（インドネシア）】『空港グランドハンドリング』1号試験結果について</a>
+                </li>
+            </ul>
+
+            <h3 class="sidebar-title">カテゴリー</h3>
+            <ul class="category-list">
+                <li class="category-item">グランドハンドリング <span class="cat-count">(32)</span></li>
+                <li class="category-item">Indonesia <span class="cat-count">(3)</span></li>
+                <li class="category-item">Nepal <span class="cat-count">(3)</span></li>
+                <li class="category-item">Philippine <span class="cat-count">(7)</span></li>
+                <li class="category-item">Sri Lanka <span class="cat-count">(3)</span></li>
+                <li class="category-item">名古屋 <span class="cat-count">(2)</span></li>
+                <li class="category-item">大阪 <span class="cat-count">(12)</span></li>
+                <li class="category-item">東京 <span class="cat-count">(15)</span></li>
+                <li class="category-item">福岡 <span class="cat-count">(7)</span></li>
+                <li class="category-item">未分類 <span class="cat-count">(4)</span></li>
+            </ul>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="contact-us">
+            Contact Us <br>
+            <i class="far fa-envelope" style="font-size: 24px; margin-top: 10px;"></i>
+        </div>
+        <div class="copyright">
+            ©2022 untitled &nbsp;&nbsp;&nbsp; Powered by Anima & WordPress.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function goToPage(pageNumber) {
+            const url = "page" + pageNumber + ".html";
+            // alert("Redirecting to: " + url);
+            window.location.href = url;
+        }
+    </script>
+
+</body>
+
+</html>

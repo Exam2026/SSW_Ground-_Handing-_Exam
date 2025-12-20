@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="si">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ground Handling Exam Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+        <script src="https://www.google.com/recaptcha/api.js?render=YOUR_SITE_KEY_HERE"></script>
+    <style>
+       body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 30px 0; /* Podi wadi padding reduce කරලා */
+      color: #222;
+    }
+
+    .container {
+      width: 1000px;
+      max-width: 95%;
+      background: #fff;
+      margin: 0 auto;
+      box-shadow: 0px 15px 16.83px 0.17px rgba(0, 0, 0, 0.05);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .signup-content {
+      display: flex;
+      padding: 40px 0; /* Padding reduce කරලා image එක වැඩි space ගන්න */
+    }
+
+    .signup-form, .signup-image {
+      width: 50%;
+      overflow: hidden;
+    }
+
+    .signup-form {
+      padding-left: 60px;
+      padding-right: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .signup-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 40px;
+    }
+
+    .signup-image img {
+      width: 100%;        /* Full width */
+      max-width: 500px;   /* ලොකු size එකක් */
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-title {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #333;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 15px 12px 40px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border 0.3s;
+    }
+
+    input:focus {
+      border-color: #6dabe4;
+      outline: none;
+    }
+
+    label.icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 18px;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: #6dabe4;
+      color: white;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .form-submit:hover {
+      background: #4292dc;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    #next-btn {
+      display: none;
+      width: 100%;
+      padding: 14px;
+      background: #28a745;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      margin-top: 15px;
+    }
+
+.spinner {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+    margin-right: 8px;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+    
+    #next-btn:hover {
+      background: #218838;
+    }
+
+    @media (max-width: 768px) {
+      .signup-content {
+        flex-direction: column;
+      }
+      .signup-form, .signup-image {
+        width: 100%;
+      }
+      .signup-form {
+        padding: 40px 30px;
+      }
+      .signup-image {
+        padding: 40px 30px;
+        order: -1;
+      }
+      .signup-image img {
+        max-width: 100%;
+      }
+      .form-title {
+        font-size: 24px;
+      }
+    }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="signup-content">
+            <!-- Form Section -->
+            <div class="signup-form">
+                <h2 class="form-title">Ground Handling Exam Registration Form</h2>
+                <form name="submit-to-google-sheet" id="registrationForm">
+                    <div class="form-group">
+                        <label class="icon zmdi zmdi-account"></label>
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="icon zmdi zmdi-email"></label>
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="icon zmdi zmdi-phone"></label>
+                        <input type="text" name="whatsapp" placeholder="WhatsApp Number (+94xxxxxxxx)" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="icon zmdi zmdi-phone-in-talk"></label>
+                        <input type="text" name="contact" placeholder="Phone Number (07xxxxxxxx)" required>
+                    </div>
+                    <button type="submit" class="form-submit">Submit Registration</button>
+                </form>
+
+                <div>
+                    <p>(පාඨමාලා Recording ලබා ගැනීමට ඔබගේ නිවැරදි Email එක ලබා දීමට කටයුතු කරන්න.)</p>
+                </div>
+                <div id="message"></div>
+                <a href="home.html" id="next-btn">Next Step ➔</a>
+            </div>
+
+            <!-- Image Section -->
+            <div class="signup-image">
+                <img src="img/ground.jpg"
+                    alt="Ground Handling Training">
+            </div>
+        </div>
+    </div>
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbxhmvitZ2UStgypWMztBI19f0sWidDFQnB2HROP59QmJ0asDusJnuqE124akGhB0-rg/exec';
+
+    const form = document.forms['submit-to-google-sheet'];
+    const msg = document.getElementById("message");
+    const nextBtn = document.getElementById("next-btn");
+
+   form.addEventListener('submit', e => {
+        e.preventDefault();
+
+        const submitBtn = form.querySelector('.form-submit');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner">⟳</span> Submitting... Please wait';
+
+        // Timeout after 30 seconds
+        const timeout = setTimeout(() => {
+            msg.style.color = "red";
+            msg.innerHTML = "Timeout! Slow connection හෝ server issue. නැවත උත්සාහ කරන්න.";
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit Registration";
+        }, 30000); // 30 seconds
+
+        fetch(scriptURL, {
+            method: 'POST',
+            body: new FormData(form)
+        })
+            .then(response => {
+                clearTimeout(timeout);
+                if (!response.ok) throw new Error('Network error');
+                msg.style.color = "green";
+                msg.innerHTML = "Successfully! Registration Complete.";
+                form.reset();
+                nextBtn.style.display = "block";
+            })
+            .catch(error => {
+                clearTimeout(timeout);
+                msg.style.color = "red";
+                msg.innerHTML = "Error: " + error.message + ". Check internet සහ නැවත try කරන්න.";
+                console.error('Error:', error);
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit Registration";
+            });
+    });
+
+</script>
+</body>
+
+</html>
+
+
+
+
